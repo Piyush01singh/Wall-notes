@@ -1,25 +1,40 @@
-A clean, minimal, and fast Notion-style notes application enhanced with AI.
-Built using React + Vite, with smart note suggestions and improvements powered by the Google Gemini API.
+# Wall Notes
 
-Webiste hosted link -"https://wall-notes.netlify.app/"
+[Open the live demo](https://wall-notes.netlify.app/)
 
-#Features
+Create and edit notes, search pages from the sidebar, and switch between light and dark themes. Gemini can summarize a note and highlight action items.
 
-1)Create, edit, and manage notes easily
-2)Wall-grid layout for fast access
-3)Gemini AI integration for enhanced note assistance
-4)Quick search and clean UI
-5)Uses environment variables for secure key handling
-6)Super-fast development with Vite
+Notes and profiles live in this browser's local storage. Clearing site data removes them. Use sample content and a unique demo password.
 
-#Tech Stack
-React.js, Vite, JavaScript (ES6+), CSS / HTML, Google Gemini API, Node.js & npm
+## Run locally
 
+Install Node.js 22 and npm, then run these commands from the repository root. The Vite app lives inside the `wall-notes` folder.
 
-#How to run locally
-1)Install dependencies -npm install
+```sh
+cd wall-notes
+npm install
+npm run dev -- --host 127.0.0.1
+```
 
-2) Add your Gemini API key - Create .env.local and add:
-                              GEMINI_API_KEY=your_api_key_here
-                              
-3)Start the development server -npm run dev
+Open [localhost:3000](http://localhost:3000) or use the URL Vite prints if the port is busy.
+
+## Optional Gemini features
+
+Create `wall-notes/.env.local` beside `package.json` and restart Vite.
+
+```dotenv
+GEMINI_API_KEY=your_local_test_key
+```
+
+Keep this file out of Git. Vite embeds the configured key in browser code. Never publish a build containing a private key. For a public deployment, move Gemini calls behind a server endpoint that keeps the key on the server.
+
+## Check a production build
+
+From `wall-notes/`, run the following commands without a private key configured.
+
+```sh
+npm run build
+npm run preview -- --host 127.0.0.1
+```
+
+Vite writes the static files to `dist/`.
